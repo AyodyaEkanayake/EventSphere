@@ -1,0 +1,15 @@
+
+body{font-family:system-ui,sans-serif;background:#f3f6f4;color:#12343b}
+header,.topbar{background:#12343b!important;color:#fff;border-bottom:5px solid #f2a900}
+h1,h2,h3{font-family:Georgia,serif;color:inherit}
+.card,.login-card,.stat-card,.dashboard-section,.container>div{background:#fff;border:1px solid #d5dfdc;border-radius:8px;box-shadow:none}
+button,#loginButton{background:#12343b;color:#fff;border:0;border-radius:6px;padding:11px 16px;cursor:pointer}
+input,select,textarea{font:inherit;width:100%;padding:11px;border:1px solid #b9c9c5;border-radius:6px;margin:4px 0;box-sizing:border-box}
+:focus-visible{outline:3px solid #f2a900}
+main{max-width:950px;margin:24px auto;padding:0 16px}
+nav{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:16px}
+nav button{background:#fff;color:#12343b;border:1px solid #12343b}
+nav button[aria-current=true]{background:#12343b;color:#fff}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+.card{padding:18px}.ticket{border-left:8px dashed #f2a900}.ticket .qr{margin:12px 0}
+#msg{font-weight:600;min-height:1.4em}

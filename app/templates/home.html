@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>EventSphere events</title><link rel="stylesheet" href="/static/css/theme.css"></head>
+<script>
+document.querySelectorAll('a[href="/login"]').forEach(a =>
+  a.addEventListener("click", () =>
+    sessionStorage.removeItem("eventsphere_access_token")));
+</script>
+
+<body style="margin:0">
+<header style="padding:14px 5%;display:flex;justify-content:space-between;align-items:center"><h2>EventSphere</h2><a href="/login" style="color:#fff">Sign in or register</a></header>
+<main><h1>Upcoming events</h1><div class="grid">
+{% for e in events %}<article class="card"><h3>{{ e.title }}</h3><p>{{ e.category }}, {{ e.start_time.strftime("%d %b %Y, %I:%M %p") }}</p><p>{{ e.description }}</p><a href="/login">Sign in to book</a></article>
+{% else %}<p>No upcoming events right now. Check back soon.</p>{% endfor %}
+</div></main></body></html>

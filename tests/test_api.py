@@ -1,9 +1,9 @@
 
 def test_home_page(client):
-    response = client.get("/", follow_redirects=False)
+    response = client.get("/")
 
-    assert response.status_code == 307
-    assert response.headers["location"] == "/login"
+    assert response.status_code == 200
+    assert "Upcoming events" in response.text
 
 
 def test_health_check(client):

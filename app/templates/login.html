@@ -49,6 +49,7 @@
         button:disabled { opacity: 0.6; }
         #loginMessage { color: #b91c1c; margin-top: 15px; }
     </style>
+<link rel="stylesheet" href="/static/css/theme.css">
 </head>
 <body>
     <div class="login-card">
@@ -69,6 +70,8 @@
         </form>
 
         <p id="loginMessage"></p>
+<details><summary>Create an attendee account</summary><form id="reg"><input name="full_name" placeholder="Full name" required minlength="2"><input name="email" type="email" placeholder="Email" required><input name="password" type="password" placeholder="Password (8+ characters)" required minlength="8"><button>Create account</button></form><p id="regMsg" role="status"></p></details>
+<script>reg.onsubmit=async e=>{e.preventDefault();const r=await fetch("/auth/register",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(Object.fromEntries(new FormData(reg)))});regMsg.textContent=r.ok?"Account created. Sign in above.":"Could not register. The email may already be in use."}</script>
     </div>
 
     <script src="/static/js/auth.js"></script>

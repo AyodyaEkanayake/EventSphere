@@ -1,12 +1,14 @@
 
 from contextlib import asynccontextmanager
+from datetime import datetime
+from sqlalchemy.orm import Session
 
-from fastapi import FastAPI, Request
-from fastapi.responses import HTMLResponse, RedirectResponse
+from fastapi import FastAPI, Request, Depends
+from fastapi.responses import HTMLResponse
 from fastapi.staticfiles import StaticFiles
 from fastapi.templating import Jinja2Templates
 
-from app.database.connection import Base, engine
+from app.database.connection import Base, engine, get_db
 from app.database import models
 
 from app.routes import auth, access, venues, events, tickets, hire
@@ -87,9 +89,18 @@ app.include_router(dashboard.router)
 
 
 # Application Home
-@app.get("/")
-def home():
-    return RedirectResponse(url="/login")
+@app.get("/", response_class=HTMLResponse)
+def home(request: Request, db: Session = Depends(get_db)):
+    events = db.query(models.Event).filter(
+        models.Event.status == "published",
+        models.Event.end_time > datetime.now()
+    ).order_by(models.Event.start_time).all()
+
+    return templates.TemplateResponse(
+        request=request,
+        name="home.html",
+        context={"events": events}
+    )
 
 
 @app.get("/health")
